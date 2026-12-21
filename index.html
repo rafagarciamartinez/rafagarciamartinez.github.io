@@ -91,13 +91,14 @@
   .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table.premios{font-size:12px;table-layout:fixed}
   table.premios th{font-size:9.5px;letter-spacing:.04em;padding:8px 4px}
-  table.premios th:nth-child(1){width:20%}
-  table.premios th:nth-child(2){width:14%}
-  table.premios th:nth-child(3){width:17%}
+  table.premios th:nth-child(1){width:16%}
+  table.premios th:nth-child(2){width:12%}
+  table.premios th:nth-child(3){width:14%}
   table.premios th:nth-child(4){width:14%}
-  table.premios th:nth-child(5){width:11%}
-  table.premios th:nth-child(6){width:12%}
-  table.premios th:nth-child(7){width:12%}
+  table.premios th:nth-child(5){width:12%}
+  table.premios th:nth-child(6){width:10%}
+  table.premios th:nth-child(7){width:11%}
+  table.premios th:nth-child(8){width:11%}
   table.premios th,table.premios td{padding:8px 4px;word-break:break-word}
   table.premios td{font-size:11px;white-space:nowrap;padding:8px 3px}
   table.premios td:first-child{white-space:normal}
@@ -213,7 +214,7 @@
       <div class="tabla-wrap">
         <table class="premios">
           <thead>
-            <tr><th>Premio</th><th>Número(s)</th><th>Población</th><th>Al grupo</th><th>Retención</th><th>Tu parte</th><th>Tu neto</th></tr>
+            <tr><th>Premio</th><th>Número(s)</th><th>Nombre</th><th>Población</th><th>Al grupo</th><th>Retención</th><th>Tu parte</th><th>Tu neto</th></tr>
           </thead>
           <tbody id="tabla-premios"></tbody>
         </table>
@@ -311,24 +312,37 @@
   var EXENCION = 40000;
   var TIPO = 0.2;
   /* Nombre tradicional alicantino de cada número (según sus 2 últimas cifras).
-     Tomado de la columna «NOMBRE TRADICIONAL» del resumen de décimos del grupo
-     y de la lámina «El pueblo alicantino dio nombre a los números». */
+     BBDD completa transcrita de la lámina «El pueblo alicantino dio nombre a los números»
+     (100 casillas). Después se aplican las variantes del PDF de décimos del grupo,
+     que es la lista buena para nuestros números. */
   var NOMBRES = {
-    '02': 'El Sol',
-    '18': 'El Ram',
-    '24': 'La Galera',
-    '38': 'El Gos',
-    '45': 'El Tambor',
-    '59': 'El Canari',
-    '66': 'Les Monges',
-    '67': 'El Frare',
-    '69': 'La Mudança',
-    '74': "L'Escala",
-    '75': 'El Gat',
-    '86': 'La Merda',
-    '88': 'Les Mamelles',
-    '89': 'La Gamba'
+    '00': 'La Muerte', '01': 'El Galán', '02': 'El Sol', '03': 'El Niño', '04': 'La Cama',
+    '05': 'La Punta', '06': 'El Corazón', '07': 'La Luna', '08': 'La Dama', '09': 'El Arpa',
+    '10': 'La Rosa', '11': 'El Clavel', '12': 'La Talega', '13': 'El Verde', '14': 'Las Cerezas',
+    '15': 'La Uva', '16': 'La Guitarra', '17': 'El Navío', '18': 'El Ramo', '19': 'San José',
+    '20': 'España', '21': 'Francia', '22': 'La Manzana', '23': 'El Melón', '24': 'La Galera',
+    '25': 'El Cañón', '26': 'El Pollo', '27': 'La Pajarita', '28': 'Alicante', '29': 'Aragón',
+    '30': 'El León', '31': 'El Caballo', '32': 'La Bemba', '33': 'La Torre', '34': 'El Pato',
+    '35': 'El Infierno', '36': 'La Ensalada', '37': 'La Espada y Daga', '38': 'El Perro', '39': 'El Toro',
+    '40': 'La Campana', '41': 'El Negro', '42': 'La Estrella', '43': 'La Corona', '44': 'El Clarín',
+    '45': 'El Tambor', '46': 'El Sombrero', '47': 'El Mundo', '48': 'La Negra', '49': 'La Breva',
+    '50': 'El Cartucho', '51': 'La Cabra', '52': 'El Tomate', '53': 'El Pimiento', '54': 'La Mala Noche',
+    '55': 'Los Gallegos', '56': 'La Lechuga', '57': 'La Zanahoria', '58': 'Los Limones', '59': 'El Canario',
+    '60': 'La Abuela', '61': 'La Pipa', '62': 'El Piojoso', '63': 'La Paella', '64': 'La Casa',
+    '65': 'La Pelea', '66': 'Las Monjas', '67': 'El Fraile', '68': 'El Rosario', '69': 'La Mudanza',
+    '70': 'El Albaricoque', '71': 'El Maestro', '72': 'El Higo', '73': 'El Conejo', '74': 'La Escalera',
+    '75': 'El Gato', '76': 'El Agua', '77': 'Las Banderas', '78': 'El Escarabajo', '79': 'El Marrano',
+    '80': 'La Lavandera', '81': 'El Matrimonio', '82': 'El Orinal', '83': 'La Dama y el Niño', '84': 'El Casamiento',
+    '85': 'La Palmera', '86': 'La Mierda', '87': 'El Pescado', '88': 'Las Mamas', '89': 'La Gamba',
+    '90': 'El Abuelo', '91': 'El Borracho', '92': 'El Palomo', '93': 'La Revolución', '94': 'La Rata',
+    '95': 'El Pavo', '96': 'La Explanada', '97': 'La Gallina', '98': 'El Borrego', '99': 'La Agonía'
   };
+  /* Variantes del PDF del grupo (lista buena): misma tradición en valenciano */
+  var NOMBRES_PDF = {
+    '18': 'El Ram', '38': 'El Gos', '59': 'El Canari', '66': 'Les Monges', '67': 'El Frare',
+    '69': 'La Mudança', '74': "L'Escala", '75': 'El Gat', '86': 'La Merda', '88': 'Les Mamelles'
+  };
+  Object.keys(NOMBRES_PDF).forEach(function(k){ NOMBRES[k] = NOMBRES_PDF[k]; });
   var sorteo = null;
   var input = document.getElementById('importe');
 
@@ -474,9 +488,16 @@
       } else {
         pobCelda = '—';
       }
+      /* Nombre tradicional (no para pedrea ni reintegro) */
+      var nombreCelda = '—';
+      if (c.id !== 'pedreas' && c.id !== 'reintegro' && nums.length) {
+        var nombres = nums.map(function(n){ return NOMBRES[n.slice(-2)]; }).filter(Boolean);
+        nombreCelda = nombres.length <= 3 ? nombres.join(' · ') : nombres.slice(0, 3).join(' · ') + '…';
+      }
       tr.innerHTML =
         '<td>' + esc(c.nombre) + '</td>' +
         '<td class="num">' + numCelda + '</td>' +
+        '<td>' + esc(nombreCelda) + '</td>' +
         '<td>' + pobCelda + '</td>' +
         '<td>' + (f.bruto ? fmt(f.bruto) : '—') + '</td>' +
         '<td>' + (f.ret ? '−' + fmt(f.ret) : '—') + '</td>' +
@@ -488,7 +509,7 @@
     var trt = document.createElement('tr');
     trt.className = 'total';
     trt.innerHTML =
-      '<td>Total</td><td></td><td></td>' +
+      '<td>Total</td><td></td><td></td><td></td>' +
       '<td>' + (res.totalBruto ? fmt(res.totalBruto) : '—') + '</td>' +
       '<td>' + (res.totalRet ? '−' + fmt(res.totalRet) : '—') + '</td>' +
       '<td>' + (res.totalBruto ? fmt(p * res.totalBruto) : '—') + '</td>' +
