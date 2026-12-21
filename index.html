@@ -93,15 +93,17 @@
   table.premios th{font-size:9.5px;letter-spacing:.04em;padding:8px 4px}
   table.premios th:nth-child(1){width:16%}
   table.premios th:nth-child(2){width:12%}
-  table.premios th:nth-child(3){width:14%}
-  table.premios th:nth-child(4){width:14%}
-  table.premios th:nth-child(5){width:12%}
-  table.premios th:nth-child(6){width:10%}
+  table.premios th:nth-child(3){width:13%}
+  table.premios th:nth-child(4){width:15%}
+  table.premios th:nth-child(5){width:11%}
+  table.premios th:nth-child(6){width:11%}
   table.premios th:nth-child(7){width:11%}
   table.premios th:nth-child(8){width:11%}
   table.premios th,table.premios td{padding:8px 4px;word-break:break-word}
+  table.premios th{white-space:nowrap}
   table.premios td{font-size:11px;white-space:nowrap;padding:8px 3px}
   table.premios td:first-child{white-space:normal}
+  table.premios td:nth-child(3),table.premios td:nth-child(4){white-space:normal}
   .celda-lista{display:block;max-height:120px;overflow:auto;white-space:normal;text-align:left;font-size:11px;line-height:1.55;-webkit-overflow-scrolling:touch}
   .celda-lista span{display:block}
   table.premios td:first-child{font-family:inherit;font-size:12px;color:var(--cream)}
@@ -311,38 +313,31 @@
   ];
   var EXENCION = 40000;
   var TIPO = 0.2;
-  /* Nombre tradicional alicantino de cada número (según sus 2 últimas cifras).
-     BBDD completa transcrita de la lámina «El pueblo alicantino dio nombre a los números»
-     (100 casillas). Después se aplican las variantes del PDF de décimos del grupo,
-     que es la lista buena para nuestros números. */
+  /* Nombre tradicional de cada número (2 últimas cifras), en valenciano,
+     transcrito de la lámina «El pueblo alicantino dio nombre a los números».
+     Coincide con el PDF de décimos del grupo en los 14 números nuestros. */
   var NOMBRES = {
-    '00': 'La Muerte', '01': 'El Galán', '02': 'El Sol', '03': 'El Niño', '04': 'La Cama',
-    '05': 'La Punta', '06': 'El Corazón', '07': 'La Luna', '08': 'La Dama', '09': 'El Arpa',
-    '10': 'La Rosa', '11': 'El Clavel', '12': 'La Talega', '13': 'El Verde', '14': 'Las Cerezas',
-    '15': 'La Uva', '16': 'La Guitarra', '17': 'El Navío', '18': 'El Ramo', '19': 'San José',
-    '20': 'España', '21': 'Francia', '22': 'La Manzana', '23': 'El Melón', '24': 'La Galera',
-    '25': 'El Cañón', '26': 'El Pollo', '27': 'La Pajarita', '28': 'Alicante', '29': 'Aragón',
-    '30': 'El León', '31': 'El Caballo', '32': 'La Bemba', '33': 'La Torre', '34': 'El Pato',
-    '35': 'El Infierno', '36': 'La Ensalada', '37': 'La Espada y Daga', '38': 'El Perro', '39': 'El Toro',
-    '40': 'La Campana', '41': 'El Negro', '42': 'La Estrella', '43': 'La Corona', '44': 'El Clarín',
-    '45': 'El Tambor', '46': 'El Sombrero', '47': 'El Mundo', '48': 'La Negra', '49': 'La Breva',
-    '50': 'El Cartucho', '51': 'La Cabra', '52': 'El Tomate', '53': 'El Pimiento', '54': 'La Mala Noche',
-    '55': 'Los Gallegos', '56': 'La Lechuga', '57': 'La Zanahoria', '58': 'Los Limones', '59': 'El Canario',
-    '60': 'La Abuela', '61': 'La Pipa', '62': 'El Piojoso', '63': 'La Paella', '64': 'La Casa',
-    '65': 'La Pelea', '66': 'Las Monjas', '67': 'El Fraile', '68': 'El Rosario', '69': 'La Mudanza',
-    '70': 'El Albaricoque', '71': 'El Maestro', '72': 'El Higo', '73': 'El Conejo', '74': 'La Escalera',
-    '75': 'El Gato', '76': 'El Agua', '77': 'Las Banderas', '78': 'El Escarabajo', '79': 'El Marrano',
-    '80': 'La Lavandera', '81': 'El Matrimonio', '82': 'El Orinal', '83': 'La Dama y el Niño', '84': 'El Casamiento',
-    '85': 'La Palmera', '86': 'La Mierda', '87': 'El Pescado', '88': 'Las Mamas', '89': 'La Gamba',
-    '90': 'El Abuelo', '91': 'El Borracho', '92': 'El Palomo', '93': 'La Revolución', '94': 'La Rata',
-    '95': 'El Pavo', '96': 'La Explanada', '97': 'La Gallina', '98': 'El Borrego', '99': 'La Agonía'
+    '00': 'La Mort', '01': 'El Galant', '02': 'El Sol', '03': 'El Xiquet', '04': 'El Llit',
+    '05': 'La Punxa', '06': 'El Cor', '07': 'La Lluna', '08': 'La Dama', '09': "L'Arpa",
+    '10': 'La Rosa', '11': 'El Clavell', '12': 'La Taleca', '13': 'El Verd', '14': 'Les Cireres',
+    '15': 'El Raïm', '16': 'La Guitarra', '17': 'El Navili', '18': 'El Ram', '19': 'Sant Josep',
+    '20': 'Espanya', '21': 'França', '22': 'La Poma', '23': 'El Meló', '24': 'La Galera',
+    '25': 'El Canó', '26': 'El Pollastre', '27': 'La Paxareta', '28': 'Alacant', '29': 'Aragó',
+    '30': 'El Lleó', '31': 'El Cavall', '32': 'La Bomba', '33': 'La Torre', '34': 'El Pato',
+    '35': "L'Infern", '36': "L'Ensalada", '37': "L'Espasa i Daga", '38': 'El Gos', '39': 'El Bou',
+    '40': 'La Campana', '41': 'El Negre', '42': "L'Estrella", '43': 'La Corona', '44': 'El Clarí',
+    '45': 'El Tambor', '46': 'El Sombrero', '47': 'El Món', '48': 'La Negra', '49': 'La Bacora',
+    '50': 'El Cartutx', '51': 'La Cabra', '52': 'La Tomata', '53': 'La Pebrera', '54': 'El Cólera',
+    '55': 'Els Gallecs', '56': 'La Lletuga', '57': 'La Safanòria', '58': 'Els Llimons', '59': 'El Canari',
+    '60': "L'Agüela", '61': 'La Pipa', '62': 'El Pollós', '63': 'La Paella', '64': 'La Casa',
+    '65': 'La Brega', '66': 'Les Monges', '67': 'El Frare', '68': 'El Rosari', '69': 'La Mudança',
+    '70': "L'Albercoc", '71': 'El Mestre', '72': 'La Figa', '73': 'El Conill', '74': "L'Escala",
+    '75': 'El Gat', '76': "L'Aigua", '77': 'Les Banderes', '78': "L'Escarabat", '79': 'El Porc',
+    '80': 'La Llavandera', '81': 'El Matrimoni', '82': "L'Orinal", '83': 'La Dama i el Xiquet', '84': 'El Casament',
+    '85': 'La Palmera', '86': 'La Merda', '87': 'El Peix', '88': 'Les Mamelles', '89': 'La Gamba',
+    '90': "L'Agüelo", '91': 'El Borratxo', '92': 'El Colom', '93': 'La Revolució', '94': 'La Rata',
+    '95': 'El Pavó', '96': "L'Explanada", '97': 'La Gallina', '98': 'El Borrec', '99': "L'Agonía"
   };
-  /* Variantes del PDF del grupo (lista buena): misma tradición en valenciano */
-  var NOMBRES_PDF = {
-    '18': 'El Ram', '38': 'El Gos', '59': 'El Canari', '66': 'Les Monges', '67': 'El Frare',
-    '69': 'La Mudança', '74': "L'Escala", '75': 'El Gat', '86': 'La Merda', '88': 'Les Mamelles'
-  };
-  Object.keys(NOMBRES_PDF).forEach(function(k){ NOMBRES[k] = NOMBRES_PDF[k]; });
   var sorteo = null;
   var input = document.getElementById('importe');
 
