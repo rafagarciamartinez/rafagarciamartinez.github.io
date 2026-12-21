@@ -78,6 +78,9 @@
   .num-card .n{font-family:Georgia,serif;font-size:26px;font-weight:700;color:var(--gold2);letter-spacing:.04em}
   .num-card .e{font-size:13px;color:var(--cream);margin-top:2px}
   .num-card .q{font-size:11px;color:var(--grey);margin-top:6px;line-height:1.35}
+  .num-card .trad{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--gold2);margin-top:5px;letter-spacing:.01em}
+  .num-card .trad:before{content:"«"}
+  .num-card .trad:after{content:"»"}
   .num-card .q b{color:var(--cream);font-weight:600}
   .num-card.sin{border-style:dashed}
   .num-card.sin .n{font-size:15px;font-family:inherit;font-weight:600}
@@ -307,6 +310,22 @@
   ];
   var EXENCION = 40000;
   var TIPO = 0.2;
+  /* Nombre tradicional alicantino de cada número (según sus 2 últimas cifras).
+     Lámina «El pueblo alicantino dio nombre a los números».
+     Solo se incluyen los que se leen con claridad en la lámina. */
+  var NOMBRES = {
+    '02': 'El Sol',
+    '18': 'El Ram',
+    '24': 'La Galera',
+    '38': 'El Gos',
+    '59': 'El Canari',
+    '66': 'Les Monges',
+    '67': 'El Frare',
+    '69': 'La Mudança',
+    '74': "L'Escala",
+    '88': 'El Xiulet',
+    '89': 'La Gamba'
+  };
   var sorteo = null;
   var input = document.getElementById('importe');
 
@@ -382,9 +401,11 @@
       var c = document.createElement('div');
       c.className = 'num-card' + (x.n ? '' : ' sin') + (gana ? ' premiado' : '');
       var q = x.q.map(function(n){ return '<b>' + esc(n) + '</b>'; }).join(' · ');
+      var trad = x.n ? NOMBRES[x.n.slice(-2)] : null;
       c.innerHTML =
         '<div class="n">' + (x.n ? esc(x.n) : 'Sin número asignado') + '</div>' +
         '<div class="e">' + fmt(x.e) + '</div>' +
+        (trad ? '<div class="trad">' + esc(trad) + '</div>' : '') +
         '<div class="q">Juega: ' + q + (gana ? '<br>¡Premiado!' : '') + '</div>';
       cont.appendChild(c);
     });
