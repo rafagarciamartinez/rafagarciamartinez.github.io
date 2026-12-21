@@ -27,6 +27,7 @@
     --navy:#09263f; --navy2:#0d304e; --navy3:#123a5c;
     --gold:#c9a44a; --gold2:#e2c074; --gold-dim:#7a6532;
     --cream:#f6f0e4; --grey:#a8bac8;
+    --verde:#14513a; --verde-borde:#58c08a; --verde-texto:#d7ffe9;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -57,7 +58,7 @@
   .nota{font-size:13px;color:var(--grey);margin:10px 0 0;line-height:1.45}
   h2{font-family:Georgia,serif;font-size:22px;margin:26px 0 4px;color:var(--cream)}
   .h2sub{font-size:13px;color:var(--grey);margin:0 0 14px;line-height:1.45}
-  .card{border-radius:16px;padding:16px 18px;border:1px solid var(--gold-dim);background:var(--navy2)}
+  .card{border-radius:16px;padding:16px 18px;border:1px solid var(--gold-dim);background:var(--navy2);display:flex;flex-direction:column;gap:2px}
   .gordo{background:linear-gradient(160deg,#143e61,#0c2c49);border:1px solid var(--gold);display:flex;flex-direction:column;gap:2px}
   .card .et{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .card .imp{font-family:Georgia,serif;font-size:clamp(26px,7.6vw,38px);font-weight:700;color:var(--gold2);line-height:1.15}
@@ -73,19 +74,36 @@
   tr.cero td{color:var(--grey)}
   /* Tarjetas de nuestros numeros */
   .numeros{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .num-card{background:var(--navy2);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px}
+  .num-card{background:var(--navy2);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;transition:background .2s,border-color .2s}
   .num-card .n{font-family:Georgia,serif;font-size:26px;font-weight:700;color:var(--gold2);letter-spacing:.04em}
   .num-card .e{font-size:13px;color:var(--cream);margin-top:2px}
-  .num-card .q{font-size:11px;color:var(--grey);margin-top:4px;line-height:1.35}
+  .num-card .q{font-size:11px;color:var(--grey);margin-top:6px;line-height:1.35}
+  .num-card .q b{color:var(--cream);font-weight:600}
   .num-card.sin{border-style:dashed}
   .num-card.sin .n{font-size:15px;font-family:inherit;font-weight:600}
+  .num-card.premiado{background:var(--verde);border-color:var(--verde-borde);box-shadow:0 0 0 1px var(--verde-borde) inset}
+  .num-card.premiado .n,.num-card.premiado .e,.num-card.premiado .q{color:var(--verde-texto)}
+  .num-card.premiado .q b{color:#fff}
   /* Tabla de comprobacion */
   .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  table.premios{font-size:13.5px;min-width:560px}
-  table.premios th,table.premios td{padding:9px 6px}
-  table.premios td:first-child{font-family:inherit;font-size:13.5px;color:var(--cream)}
-  table.premios td.num{font-family:Georgia,serif;font-size:16px;color:var(--gold2)}
-  table.premios tr.acierto td{background:rgba(201,164,74,.14)}
+  table.premios{font-size:12px;table-layout:fixed}
+  table.premios th{font-size:9.5px;letter-spacing:.04em;padding:8px 4px}
+  table.premios th:nth-child(1){width:20%}
+  table.premios th:nth-child(2){width:14%}
+  table.premios th:nth-child(3){width:17%}
+  table.premios th:nth-child(4){width:14%}
+  table.premios th:nth-child(5){width:11%}
+  table.premios th:nth-child(6){width:12%}
+  table.premios th:nth-child(7){width:12%}
+  table.premios th,table.premios td{padding:8px 4px;word-break:break-word}
+  table.premios td{font-size:11px;white-space:nowrap;padding:8px 3px}
+  table.premios td:first-child{white-space:normal}
+  .celda-lista{display:block;max-height:120px;overflow:auto;white-space:normal;text-align:left;font-size:11px;line-height:1.55;-webkit-overflow-scrolling:touch}
+  .celda-lista span{display:block}
+  table.premios td:first-child{font-family:inherit;font-size:12px;color:var(--cream)}
+  table.premios td.num{font-family:Georgia,serif;font-size:13px;color:var(--gold2)}
+  table.premios tr.acierto td{background:rgba(88,192,138,.16)}
+  table.premios tr.acierto td:first-child{color:var(--verde-texto)}
   table.premios tr.total td{border-top:2px solid var(--gold);font-weight:700;color:var(--gold2)}
   .pendiente{color:var(--grey);font-style:italic}
   .aviso{font-size:12.5px;color:var(--grey);line-height:1.5;margin:20px 0 6px}
@@ -170,26 +188,28 @@
 
   <section aria-labelledby="lbl-numeros">
     <h2 id="lbl-numeros">Nuestros números</h2>
-    <p class="h2sub">Los décimos del grupo: 14 números y 20 € sin número asignado en el resumen. Total: 300 €.</p>
+    <p class="h2sub">Los décimos del grupo: 14 números en 17 participaciones (13 de 20 € y 4 de 10 €). Total: 300 €. En verde, los que resulten premiados.</p>
     <div class="numeros" id="numeros"></div>
   </section>
 
   <section aria-labelledby="lbl-sorteo">
     <h2 id="lbl-sorteo">Números premiados</h2>
     <p class="h2sub" id="estado-sorteo">Pendiente del sorteo. Esta tabla se rellena con el archivo <code>sorteo.json</code> cuando se conozcan los números premiados.</p>
+    <p class="nota" style="margin:-6px 0 12px">La página comprueba <code>sorteo.json</code> cada 5 minutos: cuando cambie, la tabla se actualiza sola sin recargar.</p>
     <div class="card">
       <div class="tabla-wrap">
         <table class="premios">
           <thead>
-            <tr><th>Premio</th><th>Número(s)</th><th>Población</th><th>Al grupo</th><th>Tu parte</th></tr>
+            <tr><th>Premio</th><th>Número(s)</th><th>Población</th><th>Al grupo</th><th>Retención</th><th>Tu parte</th><th>Tu neto</th></tr>
           </thead>
           <tbody id="tabla-premios"></tbody>
         </table>
       </div>
+      <p class="nota">Retención: 20 % sobre lo que excede de 40.000 € exentos por décimo. Tu parte y tu neto se reparten según tu % de participación.</p>
     </div>
   </section>
 
-  <p class="aviso">Cifras por décimo según la tabla oficial del Sorteo Extraordinario de Navidad de SELAE. Si el número premiado es el 29845 (lo llevamos dos veces, 40 €) los importes del grupo se duplican. No se descuentan impuestos: los premios de más de 40.000 € tributan el 20 % del exceso.</p>
+  <p class="aviso">Cifras por décimo según la tabla oficial del Sorteo Extraordinario de Navidad de SELAE. Si el número premiado es el 29845 (lo llevamos dos veces, 40 €) los importes del grupo se duplican. La retención es orientativa: Hacienda aplica 40.000 € exentos y el 20 % sobre el resto de cada décimo; la liquidación final puede variar según cómo se cobren las participaciones.</p>
 
   <footer>
     Grupo de Navidad 2026 · resumen de décimos del PDF · premios de <a href="https://www.loteriasyapuestas.es" rel="noopener">Loterías y Apuestas del Estado</a>.
@@ -204,14 +224,10 @@
     ['r-gordo', 400000], ['r-p2', 125000], ['r-p3', 50000],
     ['r-p4', 20000], ['r-p5', 6000], ['r-pedrea', 100]
   ];
-  var REINT = [
-    {d:5, e:60, n:3}, {d:8, e:60, n:3}, {d:9, e:50, n:3}, {d:4, e:40, n:2},
-    {d:6, e:30, n:2}, {d:2, e:20, n:1}, {d:7, e:20, n:1}
-  ];
   var NUMEROS = [
     {n:'76975', e:20, q:['LIDIA']},
     {n:'24224', e:20, q:['ISRAEL']},
-    {n:'50366', e:10, q:['MARI JOSE']},
+    {n:'50366', e:20, q:['MARI JOSE · 10 €','SERGIO · 10 €']},
     {n:'29845', e:40, q:['TITO','MJOSE']},
     {n:'82202', e:20, q:['AMPARO']},
     {n:'47674', e:20, q:['ANGELA BELINCHON']},
@@ -220,11 +236,24 @@
     {n:'10738', e:20, q:['DANI']},
     {n:'58686', e:20, q:['CHETE']},
     {n:'34788', e:20, q:['MERCE']},
-    {n:'05369', e:10, q:['SANTI']},
+    {n:'05369', e:20, q:['SANTI · 10 €','ANGELA BERNABEU · 10 €']},
     {n:'43589', e:20, q:['JUAN']},
-    {n:'24559', e:20, q:['ANA']},
-    {n:null, e:20, q:['SERGIO · 10 €','ANGELA BERNABEU · 10 €']}
+    {n:'24559', e:20, q:['ANA']}
   ];
+  /* Reintegro por terminación calculado de los propios números */
+  var REINT = (function(){
+    var m = {};
+    NUMEROS.forEach(function(x){
+      if (!x.n) return;
+      var k = x.n.slice(-1);
+      if (!m[k]) m[k] = {d:k, e:0, n:0};
+      m[k].e += x.e;
+      m[k].n += x.e / 20;
+    });
+    return Object.keys(m)
+      .map(function(k){ return m[k]; })
+      .sort(function(a, b){ return b.e - a.e || a.d - b.d; });
+  })();
   var CATS = [
     {id:'gordo', nombre:'1º premio · El Gordo'},
     {id:'segundo', nombre:'2º premio'},
@@ -235,11 +264,13 @@
     {id:'aproximaciones', nombre:'Aproximaciones'},
     {id:'reintegro', nombre:'Reintegro'}
   ];
+  var EXENCION = 40000;
+  var TIPO = 0.2;
   var sorteo = null;
   var input = document.getElementById('importe');
 
   function fmt(n){
-    try { return new Intl.NumberFormat('es-ES',{maximumFractionDigits:2}).format(n) + ' €'; }
+    try { return new Intl.NumberFormat('es-ES',{maximumFractionDigits:2, useGrouping:'always'}).format(n) + ' €'; }
     catch(e){ return n.toFixed(2).replace('.',',') + ' €'; }
   }
   function pct(n){
@@ -251,94 +282,71 @@
     if (!isFinite(v) || v < 0) v = 0;
     return Math.min(v, TOTAL);
   }
-  function el(tag, cls, html){
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
-    return e;
-  }
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
     });
   }
-
-  /* Tarjetas de numeros jugados */
-  (function(){
-    var cont = document.getElementById('numeros');
-    NUMEROS.forEach(function(x){
-      var c = el('div', 'num-card' + (x.n ? '' : ' sin'));
-      c.appendChild(el('div', 'n', x.n ? esc(x.n) : 'Sin número asignado'));
-      c.appendChild(el('div', 'e', fmt(x.e)));
-      c.appendChild(el('div', 'q', x.q.map(esc).join(' · ')));
-      cont.appendChild(c);
-    });
-  })();
-
-  /* Premio por categoria segun el JSON */
   function premioCategoria(cat, numero, euros){
+    if (!cat) return 0;
     if (cat.terminacion != null && cat.terminacion !== '') {
-      if (numero.slice(-1) === String(cat.terminacion)) return euros * (cat.por_decimo / 20);
-      return 0;
+      return numero.slice(-1) === String(cat.terminacion) ? euros * (cat.por_decimo / 20) : 0;
     }
     var ns = (cat.numeros || []).map(String);
-    if (ns.indexOf(numero) !== -1) return (euros / 20) * cat.por_decimo;
-    return 0;
+    return ns.indexOf(numero) !== -1 ? (euros / 20) * cat.por_decimo : 0;
+  }
+  function retencion(bruto, decimos){
+    return TIPO * Math.max(0, bruto - EXENCION * decimos);
   }
 
-  function pintarTablaPremios(){
-    var p = valor() / TOTAL;
-    var cuerpo = document.getElementById('tabla-premios');
-    cuerpo.innerHTML = '';
-    var totalGrupo = 0;
-    CATS.forEach(function(c){
-      var cat = sorteo && sorteo.premios ? sorteo.premios[c.id] : null;
-      var grupo = 0;
-      NUMEROS.forEach(function(x){
-        if (x.n && cat) grupo += premioCategoria(cat, x.n, x.e);
-      });
-      totalGrupo += grupo;
-      var tr = el('tr', grupo > 0 ? 'acierto' : '');
-      var nums = cat ? (cat.numeros || []) : [];
-      var numTxt;
-      if (cat && cat.terminacion != null && cat.terminacion !== '') {
-        numTxt = 'acaba en ' + cat.terminacion;
-      } else if (nums.length === 0) {
-        numTxt = '—';
-      } else if (nums.length <= 3) {
-        numTxt = nums.join(' · ');
-      } else {
-        numTxt = nums.length.toLocaleString('es-ES') + ' números';
-      }
-      var poblaciones = [];
-      if (cat && cat.poblaciones && nums.length) {
-        nums.forEach(function(n){
-          (cat.poblaciones[n] || []).forEach(function(x){
-            if (poblaciones.indexOf(x) === -1) poblaciones.push(x);
-          });
-        });
-      }
-      var pobTxt = poblaciones.length ? poblaciones.slice(0, 3).join(', ') + (poblaciones.length > 3 ? '…' : '') : '—';
-      tr.appendChild(el('td', '', esc(c.nombre)));
-      tr.appendChild(el('td', 'num', esc(numTxt)));
-      tr.appendChild(el('td', '', esc(pobTxt)));
-      tr.appendChild(el('td', '', grupo ? fmt(grupo) : '—'));
-      tr.appendChild(el('td', '', grupo ? fmt(p * grupo) : '—'));
-      cuerpo.appendChild(tr);
-    });
-    var trt = el('tr', 'total');
-    trt.appendChild(el('td', '', 'Total'));
-    trt.appendChild(el('td', ''));
-    trt.appendChild(el('td', ''));
-    trt.appendChild(el('td', '', totalGrupo ? fmt(totalGrupo) : '—'));
-    trt.appendChild(el('td', '', totalGrupo ? fmt(p * totalGrupo) : '—'));
-    cuerpo.appendChild(trt);
+  /* Calcula aciertos, importes y retenciones */
+  function calcular(){
+    var premios = sorteo && sorteo.premios ? sorteo.premios : {};
+    var salida = { filas: {}, totalBruto: 0, totalRet: 0, premiados: {} };
 
-    var est = document.getElementById('estado-sorteo');
-    if (sorteo && sorteo.actualizado) {
-      est.textContent = 'Sorteo de ' + (sorteo.anio || '') + ' · actualizado ' + sorteo.actualizado +
-        (sorteo.fuente ? ' · fuente: ' + sorteo.fuente : '');
-    }
+    CATS.forEach(function(c){
+      var cat = premios[c.id];
+      var bruto = 0, decimos = 0;
+      NUMEROS.forEach(function(x){
+        if (!x.n) return;
+        var pr = premioCategoria(cat, x.n, x.e);
+        if (pr > 0) {
+          bruto += pr;
+          decimos += x.e / 20;
+          if (!salida.premiados[x.n]) salida.premiados[x.n] = [];
+          salida.premiados[x.n].push(c.id);
+        }
+      });
+      salida.filas[c.id] = { bruto: bruto, decimos: decimos, ret: retencion(bruto, decimos) };
+      salida.totalBruto += bruto;
+    });
+
+    /* Retención exacta del total: por cada décimo, una sola exención */
+    NUMEROS.forEach(function(x){
+      if (!x.n) return;
+      var total = 0;
+      CATS.forEach(function(c){
+        total += premioCategoria(premios[c.id], x.n, x.e);
+      });
+      salida.totalRet += retencion(total, x.e / 20);
+    });
+    return salida;
+  }
+
+  function pintarTarjetas(res){
+    var cont = document.getElementById('numeros');
+    cont.innerHTML = '';
+    NUMEROS.forEach(function(x){
+      var gana = x.n && res && res.premiados[x.n];
+      var c = document.createElement('div');
+      c.className = 'num-card' + (x.n ? '' : ' sin') + (gana ? ' premiado' : '');
+      var q = x.q.map(function(n){ return '<b>' + esc(n) + '</b>'; }).join(' · ');
+      c.innerHTML =
+        '<div class="n">' + (x.n ? esc(x.n) : 'Sin número asignado') + '</div>' +
+        '<div class="e">' + fmt(x.e) + '</div>' +
+        '<div class="q">Juega: ' + q + (gana ? '<br>¡Premiado!' : '') + '</div>';
+      cont.appendChild(c);
+    });
   }
 
   function pintar(){
@@ -353,10 +361,85 @@
     });
     filas.push('<tr class="cero"><td>0 · 1 · 3</td><td>0 €</td><td>0 €</td><td>0 €</td></tr>');
     document.getElementById('tabla-reint').innerHTML = filas.join('');
+
     document.querySelectorAll('#chips .chip').forEach(function(b){
       b.setAttribute('aria-pressed', String(parseFloat(b.dataset.v) === v));
     });
-    pintarTablaPremios();
+
+    /* Tabla de numeros premiados */
+    var res = calcular();
+    var cuerpo = document.getElementById('tabla-premios');
+    cuerpo.innerHTML = '';
+    CATS.forEach(function(c){
+      var f = res.filas[c.id] || {bruto:0, decimos:0, ret:0};
+      var tr = document.createElement('tr');
+      if (f.bruto > 0) tr.className = 'acierto';
+      var cat = sorteo && sorteo.premios ? sorteo.premios[c.id] : null;
+      var nums = cat ? (cat.numeros || []) : [];
+      var numTxt;
+      if (cat && cat.terminacion != null && cat.terminacion !== '') {
+        numTxt = 'acaba en ' + cat.terminacion;
+      } else if (nums.length === 0) {
+        numTxt = '—';
+      } else if (nums.length <= 3) {
+        numTxt = nums.join(' · ');
+      } else {
+        numTxt = nums.length.toLocaleString('es-ES') + ' números';
+      }
+
+      /* Listas completas de números y poblaciones (hasta la pedrea incluida) */
+      var numCelda, pobCelda;
+      if (nums.length > 3) {
+        numCelda = '<span class="celda-lista">' + nums.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</span>';
+      } else {
+        numCelda = esc(numTxt);
+      }
+      if (cat && cat.poblaciones && nums.length) {
+        var pares = [];
+        nums.forEach(function(n){
+          (cat.poblaciones[n] || []).forEach(function(x){
+            pares.push(esc(n) + ' · ' + esc(x));
+          });
+        });
+        if (pares.length > 3) {
+          pobCelda = '<span class="celda-lista">' + pares.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</span>';
+        } else {
+          pobCelda = pares.length ? pares.join('<br>') : '—';
+        }
+      } else {
+        pobCelda = '—';
+      }
+      tr.innerHTML =
+        '<td>' + esc(c.nombre) + '</td>' +
+        '<td class="num">' + numCelda + '</td>' +
+        '<td>' + pobCelda + '</td>' +
+        '<td>' + (f.bruto ? fmt(f.bruto) : '—') + '</td>' +
+        '<td>' + (f.ret ? '−' + fmt(f.ret) : '—') + '</td>' +
+        '<td>' + (f.bruto ? fmt(p * f.bruto) : '—') + '</td>' +
+        '<td>' + (f.bruto ? fmt(p * (f.bruto - f.ret)) : '—') + '</td>';
+      cuerpo.appendChild(tr);
+    });
+    var neto = res.totalBruto - res.totalRet;
+    var trt = document.createElement('tr');
+    trt.className = 'total';
+    trt.innerHTML =
+      '<td>Total</td><td></td><td></td>' +
+      '<td>' + (res.totalBruto ? fmt(res.totalBruto) : '—') + '</td>' +
+      '<td>' + (res.totalRet ? '−' + fmt(res.totalRet) : '—') + '</td>' +
+      '<td>' + (res.totalBruto ? fmt(p * res.totalBruto) : '—') + '</td>' +
+      '<td>' + (res.totalBruto ? fmt(p * neto) : '—') + '</td>';
+    cuerpo.appendChild(trt);
+
+    var est = document.getElementById('estado-sorteo');
+    if (sorteo && sorteo.actualizado) {
+      est.textContent = 'Sorteo de ' + (sorteo.anio || '') + ' · actualizado ' + sorteo.actualizado +
+        (sorteo.fuente ? ' · fuente: ' + sorteo.fuente : '');
+    } else {
+      est.textContent = 'Pendiente del sorteo. Esta tabla se rellena con el archivo sorteo.json cuando se conozcan los números premiados.';
+    }
+
+    pintarTarjetas(res);
+
     var u = new URL(location.href);
     u.searchParams.set('importe', String(v));
     history.replaceState(null, '', u);
@@ -377,10 +460,24 @@
   var q = new URLSearchParams(location.search);
   if (q.get('importe')) input.value = q.get('importe').replace('.', ',');
 
-  fetch('sorteo.json', {cache: 'no-store'})
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .catch(function(){ return null; })
-    .then(function(j){ sorteo = j; pintar(); });
+  /* Carga sorteo.json y se refresca sola cada minuto si cambia */
+  var ultimoJson = '';
+  function cargarSorteo(){
+    fetch('sorteo.json?t=' + Date.now(), {cache: 'no-store'})
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(txt){
+        if (!txt || txt === ultimoJson) return;
+        try {
+          var j = JSON.parse(txt);
+          ultimoJson = txt;
+          sorteo = j;
+          pintar();
+        } catch(e){ /* JSON a medio escribir: se reintenta al minuto siguiente */ }
+      })
+      .catch(function(){ /* sin red o sin sorteo.json: se mantiene lo actual */ });
+  }
+  cargarSorteo();
+  setInterval(cargarSorteo, 300000);
 
   pintar();
 })();
