@@ -469,16 +469,16 @@
         numCelda = esc(numTxt);
       }
       if (cat && cat.poblaciones && nums.length) {
-        var pares = [];
+        var locs = [];
         nums.forEach(function(n){
           (cat.poblaciones[n] || []).forEach(function(x){
-            pares.push(esc(n) + ' · ' + esc(x));
+            if (locs.indexOf(x) === -1) locs.push(x);
           });
         });
-        if (pares.length > 3) {
-          pobCelda = '<span class="celda-lista">' + pares.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</span>';
+        if (locs.length > 3) {
+          pobCelda = '<span class="celda-lista">' + locs.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</span>';
         } else {
-          pobCelda = pares.length ? pares.join('<br>') : '—';
+          pobCelda = locs.length ? locs.join(' · ') : '—';
         }
       } else {
         pobCelda = '—';
