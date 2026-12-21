@@ -1,0 +1,49 @@
+{
+  "anio": 2026,
+  "actualizado": null,
+  "fuente": null,
+  "nota": "Rellenar tras el sorteo del 22 de diciembre. Cada categoria admite 'numeros' (lista), 'poblaciones' (numero -> lista de localidades), 'por_decimo' (premio por decimo de 20 EUR) y, el reintegro, 'terminacion' (ultima cifra del Gordo). Las listas vacias desactivan la comprobacion.",
+  "premios": {
+    "gordo": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 400000
+    },
+    "segundo": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 125000
+    },
+    "tercero": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 50000
+    },
+    "cuartos": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 20000
+    },
+    "quintos": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 6000
+    },
+    "pedreas": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 100
+    },
+    "aproximaciones": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 100
+    },
+    "reintegro": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 20,
+      "terminacion": null
+    }
+  }
+}
