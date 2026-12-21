@@ -106,6 +106,16 @@
   table.premios tr.acierto td:first-child{color:var(--verde-texto)}
   table.premios tr.total td{border-top:2px solid var(--gold);font-weight:700;color:var(--gold2)}
   .pendiente{color:var(--grey);font-style:italic}
+  /* KPIs y curiosidades */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .kpi{background:var(--navy2);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+  .kpi .k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .kpi strong{font-family:Georgia,serif;font-size:30px;color:var(--gold2);line-height:1.1}
+  .kpi .d{font-size:12px;color:var(--grey);line-height:1.4}
+  .sabias{margin:10px 0 0;padding:0;list-style:none}
+  .sabias li{position:relative;padding:10px 0 10px 26px;border-top:1px solid rgba(201,164,74,.18);font-size:14px;line-height:1.5;color:var(--cream)}
+  .sabias li:before{content:"✦";position:absolute;left:4px;top:9px;color:var(--gold)}
+  .sabias b{color:var(--gold2)}
   .aviso{font-size:12.5px;color:var(--grey);line-height:1.5;margin:20px 0 6px}
   footer{font-size:12px;color:var(--grey);line-height:1.5;margin-top:18px;border-top:1px solid var(--gold-dim);padding-top:14px}
   footer a{color:var(--gold2)}
@@ -207,6 +217,37 @@
       </div>
       <p class="nota">Retención: 20 % sobre lo que excede de 40.000 € exentos por décimo. Tu parte y tu neto se reparten según tu % de participación.</p>
     </div>
+  </section>
+
+  <section aria-labelledby="lbl-datos">
+    <h2 id="lbl-datos">El Gordo en datos</h2>
+    <p class="h2sub">Resumen del histórico 1812–2025 (214 sorteos) y de nuestros números de 2026.</p>
+    <div class="kpis">
+      <div class="kpi"><span class="k">Sorteos cubiertos</span><strong>214</strong><span class="d">1812–2025</span></div>
+      <div class="kpi"><span class="k">Terminación más repetida</span><strong>5</strong><span class="d">31 veces · 14,6 %</span></div>
+      <div class="kpi"><span class="k">Gordo en San Vicente del Raspeig</span><strong>1</strong><span class="d">2019 · número 26590</span></div>
+      <div class="kpi"><span class="k">Gordo en la provincia de Alicante</span><strong>20</strong><span class="d">años (mínimo: antes de 2014 puede faltar alguno)</span></div>
+      <div class="kpi"><span class="k">Años con dos Gordos</span><strong>2</strong><span class="d">1837 y 1938</span></div>
+      <div class="kpi"><span class="k">Nuestras terminaciones</span><strong>7 de 10</strong><span class="d">70 % teórico · 75 % histórico</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="lbl-sabias">
+    <h2 id="lbl-sabias">¿Sabías que…?</h2>
+    <ul class="sabias">
+      <li>El <b>5</b> es la terminación que más veces ha dado el Gordo (<b>31 de 212</b> sorteos) y el <b>1</b> la que menos (8). En dos cifras mandan el <b>85</b> (7 veces) y el <b>57</b> (6).</li>
+      <li>Dos números han sido Gordos <b>dos veces</b>: el <b>20297</b> (1903 y 2006) y el <b>15640</b> (1956 y 1978).</li>
+      <li>Cuatro Gordos acabaron con <b>tres cifras iguales</b>: 35999 (1880), 25444 (1895), 25888 (1935) y 55666 (1949).</li>
+      <li>Dos años tuvieron <b>dos Gordos</b>: 1837 (10998 en Jerez de la Frontera y 03616 en Badajoz) y 1938, con sorteos separados por la Guerra Civil: 36758 en el bando nacional (vendido en Málaga) y 22655 en el republicano (Barcelona).</li>
+      <li>El primer sorteo de Navidad se celebró en <b>Cádiz en 1812</b> y el Gordo fue el <b>03604</b>.</li>
+      <li>El Gordo <b>más madrugador</b>: en 2004 el 54600 salió a las 9:16, solo tres minutos después de empezar el sorteo.</li>
+      <li>El Gordo más repartido del histórico oficial reciente: <b>2023</b> (258 puntos de venta en 194 municipios) y <b>2018</b> (249 puntos en 191 municipios).</li>
+      <li>La <b>venta online</b> del Gordo es reciente: 2 puntos en 2022 y 21 en 2023.</li>
+      <li>Un décimo tiene <b>1 posibilidad entre 100.000</b> de llevarse el Gordo: un 0,001 %.</li>
+      <li>Este año llevamos <b>7 de las 10 terminaciones</b>: si el Gordo acaba en 0, 1 o 3, no cobraríamos ni el reintegro; en las demás, sí.</li>
+      <li>El <b>29845</b> lo llevamos dos veces (40 €): si fuera el Gordo, el grupo cobraría el doble.</li>
+      <li>El <b>50366</b> y el <b>05369</b> van compartidos entre dos personas cada uno.</li>
+    </ul>
   </section>
 
   <p class="aviso">Cifras por décimo según la tabla oficial del Sorteo Extraordinario de Navidad de SELAE. Si el número premiado es el 29845 (lo llevamos dos veces, 40 €) los importes del grupo se duplican. La retención es orientativa: Hacienda aplica 40.000 € exentos y el 20 % sobre el resto de cada décimo; la liquidación final puede variar según cómo se cobren las participaciones.</p>
