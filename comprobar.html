@@ -69,14 +69,10 @@
 
     <label class="corto" for="importe">Importe jugado</label>
     <div class="input-row">
-      <input id="importe" type="text" inputmode="decimal" autocomplete="off" value="20">
+      <input id="importe" type="text" inputmode="decimal" autocomplete="off" value="20" placeholder="0,00">
       <span class="sufijo" aria-hidden="true">€</span>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Importes rápidos">
-      <button class="chip" type="button" data-v="10">10 €</button>
-      <button class="chip" type="button" data-v="20">20 €</button>
-      <button class="chip" type="button" data-v="40">40 €</button>
-    </div>
+    <p class="nota">Cualquier importe, también con decimales (p. ej. 3 o 7,50 €). Los premios se calculan en proporción al décimo de 20 €.</p>
 
     <button class="boton" id="comprobar" type="button">Comprobar</button>
     <p class="nota" id="nota-numero">Se calcula en tu móvil: el número no se envía a ningún sitio.</p>
@@ -216,15 +212,6 @@
   });
   inputNum.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') comprobar(); });
   inputImp.addEventListener('input', comprobar);
-  document.getElementById('chips').addEventListener('click', function(ev){
-    var b = ev.target.closest('.chip');
-    if (!b) return;
-    inputImp.value = b.dataset.v;
-    document.querySelectorAll('#chips .chip').forEach(function(x){
-      x.setAttribute('aria-pressed', String(x === b));
-    });
-    comprobar();
-  });
 
   /* Parametros en la URL: ?numero=76975&importe=20 */
   var q = new URLSearchParams(location.search);
