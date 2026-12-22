@@ -181,6 +181,13 @@
     var neto = bruto - ret;
 
     if (!premios.length) {
+      if (sorteo.en_curso) {
+        caja.className += ' pendiente';
+        caja.innerHTML = '<p class="num-grande">' + numero + '</p>' + trad +
+          '<p class="titulo" style="margin-top:10px">Todavía sin premio</p>' +
+          '<p class="nota">El sorteo está en curso y este número no ha salido premiado por ahora: pueden cantarse más premios. Vuelve a comprobarlo más tarde.</p>';
+        return;
+      }
       caja.className += ' no';
       caja.innerHTML = '<p class="num-grande">' + numero + '</p>' + trad +
         '<p class="titulo" style="margin-top:10px">No premiado</p>' +
