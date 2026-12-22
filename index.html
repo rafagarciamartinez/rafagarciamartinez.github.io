@@ -104,6 +104,7 @@
   table.premios tr.acierto td:first-child{color:var(--verde-texto)}
   table.premios tr.total td{border-top:2px solid var(--gold);font-weight:700;color:var(--gold2)}
   .pendiente{color:var(--grey);font-style:italic}
+  .enlace{background:none;border:0;padding:0;color:var(--gold2);text-decoration:underline;font-family:inherit;font-size:inherit;cursor:pointer}
   /* KPIs y curiosidades */
   .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .kpi{background:var(--navy2);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
@@ -206,7 +207,7 @@
   <section aria-labelledby="lbl-sorteo">
     <h2 id="lbl-sorteo">Números premiados</h2>
     <p class="h2sub" id="estado-sorteo">Pendiente del sorteo. Esta tabla se rellena con el archivo <code>sorteo.json</code> cuando se conozcan los números premiados.</p>
-    <p class="nota" style="margin:-6px 0 12px">La página comprueba <code>sorteo.json</code> cada 5 minutos: cuando cambie, la tabla se actualiza sola sin recargar.</p>
+    <p class="nota" style="margin:-6px 0 12px">La página comprueba <code>sorteo.json</code> cada 5 minutos: cuando cambie, la tabla se actualiza sola sin recargar. <button type="button" id="refrescar" class="enlace">Actualizar ahora</button></p>
     <div class="card">
       <div class="tabla-wrap">
         <table class="premios">
@@ -572,6 +573,12 @@
   }
   cargarSorteo();
   setInterval(cargarSorteo, 300000);
+  /* Los moviles congelan la pestana en segundo plano: al volver, recargar */
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) cargarSorteo();
+  });
+  var btn = document.getElementById('refrescar');
+  if (btn) btn.addEventListener('click', function(){ cargarSorteo(); });
 
   pintar();
 })();
