@@ -521,7 +521,9 @@
 
     var est = document.getElementById('estado-sorteo');
     if (sorteo && sorteo.actualizado) {
-      est.textContent = 'Sorteo de ' + (sorteo.anio || '') + ' · actualizado ' + sorteo.actualizado +
+      est.textContent = 'Sorteo de ' + (sorteo.anio || '') +
+        (sorteo.en_curso ? ' · EN CURSO (resultado parcial)' : ' · resultado final') +
+        ' · actualizado ' + sorteo.actualizado +
         (sorteo.fuente ? ' · fuente: ' + sorteo.fuente : '');
     } else {
       est.textContent = 'Pendiente del sorteo. Esta tabla se rellena con el archivo sorteo.json cuando se conozcan los números premiados.';
