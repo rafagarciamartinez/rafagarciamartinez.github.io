@@ -445,60 +445,71 @@
     var cuerpo = document.getElementById('tabla-premios');
     cuerpo.innerHTML = '';
     CATS.forEach(function(c){
-      var f = res.filas[c.id] || {bruto:0, decimos:0, ret:0};
-      var tr = document.createElement('tr');
-      if (f.bruto > 0) tr.className = 'acierto';
       var cat = sorteo && sorteo.premios ? sorteo.premios[c.id] : null;
       var nums = cat ? (cat.numeros || []) : [];
-      var numTxt;
-      if (cat && cat.terminacion != null && cat.terminacion !== '') {
-        numTxt = 'acaba en ' + cat.terminacion;
-      } else if (nums.length === 0) {
-        numTxt = '—';
-      } else if (nums.length <= 3) {
-        numTxt = nums.join(' · ');
+      var grupos;
+      if (c.id === 'pedreas' || c.id === 'reintegro' || nums.length === 0) {
+        grupos = [nums];                        // pedrea (con scroll), reintegro o pendiente
       } else {
-        numTxt = nums.length.toLocaleString('es-ES') + ' números';
+        grupos = nums.map(function(n){ return [n]; });  // una fila por número premiado
       }
-
-      /* Listas completas de números y poblaciones (hasta la pedrea incluida) */
-      var numCelda, pobCelda;
-      if (nums.length > 3) {
-        numCelda = '<span class="celda-lista">' + nums.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</span>';
-      } else {
-        numCelda = esc(numTxt);
-      }
-      if (cat && cat.poblaciones && nums.length) {
-        var locs = [];
-        nums.forEach(function(n){
-          (cat.poblaciones[n] || []).forEach(function(x){
-            if (locs.indexOf(x) === -1) locs.push(x);
-          });
+      grupos.forEach(function(lista){
+        var bruto = 0, decimos = 0;
+        NUMEROS.forEach(function(x){
+          if (!x.n || !cat) return;
+          var gana = false;
+          if (cat.terminacion != null && cat.terminacion !== '') {
+            gana = x.n.slice(-1) === String(cat.terminacion);
+          } else if (lista.length) {
+            gana = lista.map(String).indexOf(x.n) !== -1;
+          }
+          if (gana) { bruto += (x.e / 20) * cat.por_decimo; decimos += x.e / 20; }
         });
-        if (locs.length > 3) {
-          pobCelda = '<span class="celda-lista">' + locs.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</span>';
+        var ret = retencion(bruto, decimos);
+        var tr = document.createElement('tr');
+        if (bruto > 0) tr.className = 'acierto';
+
+        var numCelda;
+        if (cat && cat.terminacion != null && cat.terminacion !== '') {
+          numCelda = esc('acaba en ' + cat.terminacion);
+        } else if (lista.length > 3) {
+          numCelda = '<span class="celda-lista">' + lista.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</span>';
         } else {
-          pobCelda = locs.length ? locs.join(' · ') : '—';
+          numCelda = lista.length ? esc(lista.join(' · ')) : '—';
         }
-      } else {
-        pobCelda = '—';
-      }
-      /* Nombre tradicional (no para pedrea ni reintegro) */
-      var nombreCelda = '—';
-      if (c.id !== 'pedreas' && c.id !== 'reintegro' && nums.length) {
-        var nombres = nums.map(function(n){ return NOMBRES[n.slice(-2)]; }).filter(Boolean);
-        nombreCelda = nombres.length <= 3 ? nombres.join(' · ') : nombres.slice(0, 3).join(' · ') + '…';
-      }
-      tr.innerHTML =
-        '<td>' + esc(c.nombre) + '</td>' +
-        '<td class="num">' + numCelda + '</td>' +
-        '<td>' + esc(nombreCelda) + '</td>' +
-        '<td>' + pobCelda + '</td>' +
-        '<td>' + (f.bruto ? fmt(f.bruto) : '—') + '</td>' +
-        '<td>' + (f.ret ? '−' + fmt(f.ret) : '—') + '</td>' +
-        '<td>' + (f.bruto ? fmt(p * f.bruto) : '—') + '</td>' +
-        '<td>' + (f.bruto ? fmt(p * (f.bruto - f.ret)) : '—') + '</td>';
-      cuerpo.appendChild(tr);
+
+        var pobCelda = '—';
+        if (cat && cat.poblaciones && lista.length) {
+          var locs = [];
+          lista.forEach(function(n){
+            (cat.poblaciones[n] || []).forEach(function(x){
+              if (locs.indexOf(x) === -1) locs.push(x);
+            });
+          });
+          if (locs.length > 3) {
+            pobCelda = '<span class="celda-lista">' + locs.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</span>';
+          } else {
+            pobCelda = locs.length ? esc(locs.join(' · ')) : '—';
+          }
+        }
+
+        var nombreCelda = '—';
+        if (c.id !== 'pedreas' && c.id !== 'reintegro' && lista.length) {
+          var nombres = lista.map(function(n){ return NOMBRES[n.slice(-2)]; }).filter(Boolean);
+          nombreCelda = nombres.length <= 3 ? nombres.join(' · ') : nombres.slice(0, 3).join(' · ') + '…';
+        }
+
+        tr.innerHTML =
+          '<td>' + esc(c.nombre) + '</td>' +
+          '<td class="num">' + numCelda + '</td>' +
+          '<td>' + esc(nombreCelda) + '</td>' +
+          '<td>' + pobCelda + '</td>' +
+          '<td>' + (bruto ? fmt(bruto) : '—') + '</td>' +
+          '<td>' + (ret ? '−' + fmt(ret) : '—') + '</td>' +
+          '<td>' + (bruto ? fmt(p * bruto) : '—') + '</td>' +
+          '<td>' + (bruto ? fmt(p * (bruto - ret)) : '—') + '</td>';
+        cuerpo.appendChild(tr);
+      });
     });
     var neto = res.totalBruto - res.totalRet;
     var trt = document.createElement('tr');
