@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09263f">
+<meta name="description" content="Comprueba si tu número de la Lotería de Navidad está premiado y cuánto cobrarías según lo jugado.">
+<title>Comprueba tu número · Lotería de Navidad 2026</title>
+<style>
+  :root{
+    --navy:#09263f; --navy2:#0d304e;
+    --gold:#c9a44a; --gold2:#e2c074; --gold-dim:#7a6532;
+    --cream:#f6f0e4; --grey:#a8bac8;
+    --verde:#14513a; --verde-borde:#58c08a; --verde-texto:#d7ffe9;
+    --rojo:#5c2230; --rojo-borde:#c0566c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--navy);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 6px);min-height:100dvh}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 20px calc(28px + env(safe-area-inset-bottom))}
+  .volver{display:inline-block;color:var(--gold2);text-decoration:none;font-size:14px;margin-bottom:14px}
+  .kicker{margin:0;font-size:11px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;font-weight:600}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(28px,7.6vw,40px);margin:8px 0 6px;color:var(--gold2);line-height:1.1}
+  .sub{margin:0 0 6px;color:var(--grey);font-size:15px;line-height:1.45}
+  .panel{background:var(--navy2);border:1px solid var(--gold-dim);border-radius:18px;padding:18px;margin:16px 0}
+  label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+  .input-row{display:flex;align-items:center;gap:10px;background:var(--navy);border:1px solid var(--gold-dim);border-radius:14px;padding:6px 14px}
+  .input-row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--cream);font-family:Georgia,serif;font-size:34px;font-weight:700;padding:8px 0;letter-spacing:.06em}
+  .sufijo{font-family:Georgia,serif;font-size:28px;color:var(--gold)}
+  .corto{margin-top:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{flex:1 1 60px;background:transparent;color:var(--gold2);border:1px solid var(--gold-dim);border-radius:999px;padding:10px 6px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  .boton{width:100%;margin-top:16px;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:var(--navy);font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+  .boton:active{background:var(--gold2)}
+  .resultado{border-radius:18px;padding:20px;border:1px solid var(--gold-dim);background:var(--navy2);margin-top:14px}
+  .resultado.premiado{background:linear-gradient(160deg,#14452f,#0f3524);border:1px solid var(--verde-borde)}
+  .resultado.no{background:var(--navy2);border:1px solid var(--gold-dim)}
+  .resultado.pendiente{border-style:dashed}
+  .enhorabuena{font-family:Georgia,serif;font-size:clamp(30px,8.4vw,40px);font-weight:700;color:#8ff0bd;margin:0 0 6px;line-height:1.1}
+  .resultado.no .titulo,.resultado.pendiente .titulo{font-family:Georgia,serif;font-size:26px;color:var(--cream);margin:0 0 6px}
+  .num-grande{font-family:Georgia,serif;font-size:30px;letter-spacing:.12em;color:var(--gold2);margin:0}
+  .trad{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--gold2);margin-top:4px}
+  .lista-premios{list-style:none;margin:14px 0 0;padding:0}
+  .lista-premios li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(201,164,74,.25);font-size:15px}
+  .lista-premios li b{color:var(--gold2);font-weight:600}
+  .lista-premios .imp{font-family:Georgia,serif;font-size:18px;color:#8ff0bd;white-space:nowrap}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid var(--gold)}
+  .total .et{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .total .imp{font-family:Georgia,serif;font-size:30px;color:var(--gold2)}
+  .nota{font-size:13px;color:var(--grey);line-height:1.45;margin:8px 0 0}
+  .aviso{font-size:12.5px;color:var(--grey);line-height:1.5;margin:20px 0 6px}
+  footer{font-size:12px;color:var(--grey);line-height:1.5;margin-top:18px;border-top:1px solid var(--gold-dim);padding-top:14px}
+  footer a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="volver" href="./">← Volver al reparto del grupo</a>
+  <p class="kicker">Lotería de Navidad · 22 de diciembre</p>
+  <h1>Comprueba tus otros números</h1>
+  <p class="sub">Pon tu número de 5 cifras y lo que jugaste: te digo si está premiado y cuánto cobrarías.</p>
+
+  <section class="panel" aria-labelledby="lbl-num">
+    <label id="lbl-num" for="numero">Tu número</label>
+    <div class="input-row">
+      <input id="numero" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="00000" aria-describedby="nota-numero">
+    </div>
+
+    <label class="corto" for="importe">Importe jugado</label>
+    <div class="input-row">
+      <input id="importe" type="text" inputmode="decimal" autocomplete="off" value="20">
+      <span class="sufijo" aria-hidden="true">€</span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Importes rápidos">
+      <button class="chip" type="button" data-v="10">10 €</button>
+      <button class="chip" type="button" data-v="20">20 €</button>
+      <button class="chip" type="button" data-v="40">40 €</button>
+    </div>
+
+    <button class="boton" id="comprobar" type="button">Comprobar</button>
+    <p class="nota" id="nota-numero">Se calcula en tu móvil: el número no se envía a ningún sitio.</p>
+  </section>
+
+  <section id="resultado" class="resultado pendiente" aria-live="polite">
+    <p class="titulo">Esperando el sorteo</p>
+    <p class="nota">Cuando se publiquen los números premiados de 2026 podrás comprobar aquí tu número. Mientras tanto, la tabla del reparto del grupo está en la página principal.</p>
+  </section>
+
+  <p class="aviso">Premios por décimo de 20 € según la tabla oficial del Sorteo Extraordinario de Navidad de SELAE. Un mismo número puede acumular varios premios (por ejemplo, pedrea más reintegro). La retención fiscal (20 % sobre lo que exceda de 40.000 €) se muestra solo a título informativo.</p>
+
+  <footer>
+    Datos de premios: <a href="https://www.rtve.es/loterias/loteria-navidad/" rel="noopener">RTVE</a> y <a href="https://www.loteriasyapuestas.es" rel="noopener">Loterías y Apuestas del Estado</a> · Nombres tradicionales: lámina «El pueblo alicantino dio nombre a los números».
+    Página informativa sin vinculación con SELAE.
+  </footer>
+</main>
+
+<script>
+(function(){
+  var NOMBRES = {
+    '00': 'La Mort', '01': 'El Galant', '02': 'El Sol', '03': 'El Xiquet', '04': 'El Llit',
+    '05': 'La Punxa', '06': 'El Cor', '07': 'La Lluna', '08': 'La Dama', '09': "L'Arpa",
+    '10': 'La Rosa', '11': 'El Clavell', '12': 'La Taleca', '13': 'El Verd', '14': 'Les Cireres',
+    '15': 'El Raïm', '16': 'La Guitarra', '17': 'El Navili', '18': 'El Ram', '19': 'Sant Josep',
+    '20': 'Espanya', '21': 'França', '22': 'La Poma', '23': 'El Meló', '24': 'La Galera',
+    '25': 'El Canó', '26': 'El Pollastre', '27': 'La Paxareta', '28': 'Alacant', '29': 'Aragó',
+    '30': 'El Lleó', '31': 'El Cavall', '32': 'La Bomba', '33': 'La Torre', '34': 'El Pato',
+    '35': "L'Infern", '36': "L'Ensalada", '37': "L'Espasa i Daga", '38': 'El Gos', '39': 'El Bou',
+    '40': 'La Campana', '41': 'El Negre', '42': "L'Estrella", '43': 'La Corona', '44': 'El Clarí',
+    '45': 'El Tambor', '46': 'El Sombrero', '47': 'El Món', '48': 'La Negra', '49': 'La Bacora',
+    '50': 'El Cartutx', '51': 'La Cabra', '52': 'La Tomata', '53': 'La Pebrera', '54': 'El Cólera',
+    '55': 'Els Gallecs', '56': 'La Lletuga', '57': 'La Safanòria', '58': 'Els Llimons', '59': 'El Canari',
+    '60': "L'Agüela", '61': 'La Pipa', '62': 'El Pollós', '63': 'La Paella', '64': 'La Casa',
+    '65': 'La Brega', '66': 'Les Monges', '67': 'El Frare', '68': 'El Rosari', '69': 'La Mudança',
+    '70': "L'Albercoc", '71': 'El Mestre', '72': 'La Figa', '73': 'El Conill', '74': "L'Escala",
+    '75': 'El Gat', '76': "L'Aigua", '77': 'Les Banderes', '78': "L'Escarabat", '79': 'El Porc',
+    '80': 'La Llavandera', '81': 'El Matrimoni', '82': "L'Orinal", '83': 'La Dama i el Xiquet', '84': 'El Casament',
+    '85': 'La Palmera', '86': 'La Merda', '87': 'El Peix', '88': 'Les Mamelles', '89': 'La Gamba',
+    '90': "L'Agüelo", '91': 'El Borratxo', '92': 'El Colom', '93': 'La Revolució', '94': 'La Rata',
+    '95': 'El Pavó', '96': "L'Explanada", '97': 'La Gallina', '98': 'El Borrec', '99': "L'Agonía"
+  };
+  var ETIQUETAS = {
+    gordo: '1º premio · El Gordo', segundo: '2º premio', tercero: '3º premio',
+    cuartos: '4º premio', quintos: '5º premio', pedreas: 'Pedrea',
+    aproximaciones: 'Aproximación', reintegro: 'Reintegro'
+  };
+  var EXENCION = 40000, TIPO = 0.2;
+  var sorteo = null;
+  var inputNum = document.getElementById('numero');
+  var inputImp = document.getElementById('importe');
+  var caja = document.getElementById('resultado');
+
+  function fmt(n){
+    try { return new Intl.NumberFormat('es-ES',{maximumFractionDigits:2, useGrouping:'always'}).format(n) + ' €'; }
+    catch(e){ return n.toFixed(2).replace('.',',') + ' €'; }
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+  }
+  function valorImporte(){
+    var t = inputImp.value.replace(/\./g,'').replace(/\s/g,'').replace(',','.');
+    var v = parseFloat(t);
+    return isFinite(v) && v > 0 ? Math.min(v, 10000000) : 0;
+  }
+  function valorNumero(){
+    var t = (inputNum.value || '').replace(/\D/g, '');
+    if (!t) return '';
+    return t.padStart(5, '0').slice(-5);
+  }
+
+  function comprobar(){
+    var numero = valorNumero();
+    var importe = valorImporte();
+    caja.className = 'resultado';
+
+    if (numero.length !== 5) {
+      caja.className += ' pendiente';
+      caja.innerHTML = '<p class="titulo">Escribe tu número</p><p class="nota">Necesito las 5 cifras del número (con ceros delante si hace falta).</p>';
+      return;
+    }
+    var trad = NOMBRES[numero.slice(-2)] ? '<p class="trad">Terminación ' + numero.slice(-2) + ' · «' + esc(NOMBRES[numero.slice(-2)]) + '»</p>' : '';
+
+    if (!sorteo || !sorteo.premios) {
+      caja.className += ' pendiente';
+      caja.innerHTML = '<p class="num-grande">' + numero + '</p>' + trad +
+        '<p class="titulo" style="margin-top:10px">Sorteo pendiente</p><p class="nota">Todavía no están publicados los números premiados de 2026.</p>';
+      return;
+    }
+
+    var premios = [];
+    Object.keys(sorteo.premios).forEach(function(id){
+      var cat = sorteo.premios[id];
+      if (!cat) return;
+      if (id === 'reintegro') {
+        if (cat.terminacion != null && cat.terminacion !== '' && numero.slice(-1) === String(cat.terminacion)) {
+          premios.push({ et: ETIQUETAS.reintegro, imp: importe * (cat.por_decimo / 20) });
+        }
+      } else if ((cat.numeros || []).map(String).indexOf(numero) !== -1) {
+        premios.push({ et: ETIQUETAS[id] || id, imp: (importe / 20) * cat.por_decimo });
+      }
+    });
+
+    var bruto = premios.reduce(function(a, p){ return a + p.imp; }, 0);
+    var ret = TIPO * Math.max(0, bruto - EXENCION * (importe / 20));
+    var neto = bruto - ret;
+
+    if (!premios.length) {
+      caja.className += ' no';
+      caja.innerHTML = '<p class="num-grande">' + numero + '</p>' + trad +
+        '<p class="titulo" style="margin-top:10px">No premiado</p>' +
+        '<p class="nota">Este número no ha obtenido ningún premio en el sorteo de ' + (sorteo.anio || '') + '.</p>';
+      return;
+    }
+
+    caja.className += ' premiado';
+    var filas = premios.map(function(p){
+      return '<li><b>' + esc(p.et) + '</b><span class="imp">' + fmt(p.imp) + '</span></li>';
+    }).join('');
+    var extra = ret > 0
+      ? '<p class="nota">Retención estimada: −' + fmt(ret) + ' · Neto: ' + fmt(neto) + '</p>'
+      : '';
+    caja.innerHTML = '<p class="enhorabuena">¡Enhorabuena!</p>' +
+      '<p class="num-grande">' + numero + '</p>' + trad +
+      '<ul class="lista-premios">' + filas + '</ul>' +
+      '<div class="total"><span class="et">Total con ' + fmt(importe) + '</span><span class="imp" id="total">' + fmt(bruto) + '</span></div>' +
+      extra;
+  }
+
+  document.getElementById('comprobar').addEventListener('click', comprobar);
+  inputNum.addEventListener('input', function(){
+    inputNum.value = inputNum.value.replace(/\D/g, '').slice(0, 5);
+    if (inputNum.value.length === 5) comprobar(); else {
+      caja.className = 'resultado pendiente';
+      caja.innerHTML = '<p class="titulo">Esperando tu número</p><p class="nota">Escribe las 5 cifras para comprobarlo.</p>';
+    }
+  });
+  inputNum.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') comprobar(); });
+  inputImp.addEventListener('input', comprobar);
+  document.getElementById('chips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip');
+    if (!b) return;
+    inputImp.value = b.dataset.v;
+    document.querySelectorAll('#chips .chip').forEach(function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    comprobar();
+  });
+
+  /* Parametros en la URL: ?numero=76975&importe=20 */
+  var q = new URLSearchParams(location.search);
+  if (q.get('numero')) inputNum.value = q.get('numero').replace(/\D/g, '').slice(0, 5);
+  if (q.get('importe')) inputImp.value = q.get('importe').replace('.', ',');
+
+  fetch('sorteo.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .catch(function(){ return null; })
+    .then(function(j){
+      sorteo = j;
+      if (inputNum.value.length === 5) comprobar();
+      else if (sorteo && sorteo.actualizado) {
+        caja.className = 'resultado pendiente';
+        caja.innerHTML = '<p class="titulo">Escribe tu número</p><p class="nota">Sorteo de ' + (sorteo.anio || '') + ' cargado · actualizado ' + esc(sorteo.actualizado) + '</p>';
+      }
+    });
+})();
+</script>
+</body>
+</html>
