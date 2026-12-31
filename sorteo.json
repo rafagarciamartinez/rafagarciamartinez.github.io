@@ -3,7 +3,7 @@
   "en_curso": false,
   "actualizado": "2026-12-22 · lista oficial de SELAE",
   "fuente": "Lista oficial de premios SELAE (PDF) · poblaciones: mapa de RTVE",
-  "nota": "Generado por scripts/importar_pdf_oficial.py a partir del PDF oficial de premios.",
+  "nota": "Generado por scripts/importar_pdf_oficial.py a partir del PDF oficial de premios. Incluye premios por aproximación, centena, terminación (dos últimas cifras) y reintegro.",
   "premios": {
     "gordo": {
       "numeros": [
@@ -2092,16 +2092,72 @@
       "poblaciones": {},
       "por_decimo": 100
     },
-    "aproximaciones": {
+    "aproximaciones_gordo": {
+      "numeros": [
+        "11075",
+        "11077"
+      ],
+      "poblaciones": {},
+      "por_decimo": 2000
+    },
+    "aproximaciones_segundo": {
+      "numeros": [
+        "41077",
+        "41079"
+      ],
+      "poblaciones": {},
+      "por_decimo": 1250
+    },
+    "aproximaciones_tercero": {
+      "numeros": [
+        "65538",
+        "65540"
+      ],
+      "poblaciones": {},
+      "por_decimo": 960
+    },
+    "centenas": {
       "numeros": [],
       "poblaciones": {},
-      "por_decimo": 100
+      "por_decimo": 100,
+      "prefijos": [
+        "110",
+        "410",
+        "630",
+        "655",
+        "832"
+      ],
+      "excluir": [
+        "11076",
+        "41078",
+        "65539",
+        "63042",
+        "83256"
+      ]
+    },
+    "terminaciones": {
+      "numeros": [],
+      "poblaciones": {},
+      "por_decimo": 100,
+      "terminaciones": [
+        "39",
+        "76",
+        "78"
+      ],
+      "excluir": [
+        "11076",
+        "41078",
+        "65539"
+      ]
     },
     "reintegro": {
       "numeros": [],
       "poblaciones": {},
       "por_decimo": 20,
-      "terminacion": 6
+      "terminacion": 6,
+      "excluir": [
+        "11076"
+      ]
     }
   }
 }
