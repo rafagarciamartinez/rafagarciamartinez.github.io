@@ -83,10 +83,10 @@
     <p class="nota">Cuando se publiquen los números premiados de 2026 podrás comprobar aquí tu número. Mientras tanto, la tabla del reparto del grupo está en la página principal.</p>
   </section>
 
-  <p class="aviso">Premios por décimo de 20 € según la tabla oficial del Sorteo Extraordinario de Navidad de SELAE. Un mismo número puede acumular varios premios (por ejemplo, pedrea más reintegro). La retención fiscal (20 % sobre lo que exceda de 40.000 €) se muestra solo a título informativo.</p>
+  <p class="aviso">Premios por décimo de 20 € según la lista oficial del Sorteo Extraordinario de Navidad de SELAE: premios mayores, pedrea, <b>aproximaciones</b> (2.000 € junto al Gordo, 1.250 € junto al 2º y 960 € junto al 3º), <b>terminación</b> (100 € si las dos últimas cifras coinciden con las del 1º, 2º o 3º premio), <b>centena</b> (100 € si las tres primeras cifras coinciden con las del 1º, 2º, 3º o 4º premio) y <b>reintegro</b> (20 € si la última cifra coincide con la del Gordo, salvo el propio Gordo). Un mismo número puede acumular varios premios (por ejemplo, pedrea más terminación o centena). La retención fiscal (20 % sobre lo que exceda de 40.000 €) se muestra solo a título informativo.</p>
 
   <footer>
-    Datos de premios: <a href="https://www.rtve.es/loterias/loteria-navidad/" rel="noopener">RTVE</a> y <a href="https://www.loteriasyapuestas.es" rel="noopener">Loterías y Apuestas del Estado</a> · Nombres tradicionales: lámina «El pueblo alicantino dio nombre a los números».
+    Datos de premios: lista oficial del Sorteo Extraordinario de Navidad de <a href="https://www.loteriasyapuestas.es" rel="noopener">Loterías y Apuestas del Estado</a> · Nombres tradicionales: lámina «El pueblo alicantino dio nombre a los números».
     Página informativa sin vinculación con SELAE.
   </footer>
 </main>
@@ -118,7 +118,11 @@
   var ETIQUETAS = {
     gordo: '1º premio · El Gordo', segundo: '2º premio', tercero: '3º premio',
     cuartos: '4º premio', quintos: '5º premio', pedreas: 'Pedrea',
-    aproximaciones: 'Aproximación', reintegro: 'Reintegro'
+    aproximaciones_gordo: 'Aproximación al 1º premio',
+    aproximaciones_segundo: 'Aproximación al 2º premio',
+    aproximaciones_tercero: 'Aproximación al 3º premio',
+    centenas: 'Premio por centena', terminaciones: 'Premio por terminación',
+    reintegro: 'Reintegro'
   };
   var EXENCION = 40000, TIPO = 0.2;
   var sorteo = null;
@@ -143,6 +147,23 @@
     if (!t) return '';
     return t.padStart(5, '0').slice(-5);
   }
+  /* ¿Gana este número esta categoría? Acepta listas de números y reglas
+     (terminación de 1 cifra, 2 últimas cifras, 3 primeras cifras), con
+     exclusión de los números que la lista oficial no incluye (p. ej. el Gordo). */
+  function acierta(cat, numero){
+    if (!cat) return false;
+    if ((cat.excluir || []).map(String).indexOf(numero) !== -1) return false;
+    if (cat.terminacion != null && cat.terminacion !== '') {
+      return numero.slice(-1) === String(cat.terminacion);
+    }
+    if (cat.terminaciones && cat.terminaciones.length) {
+      return cat.terminaciones.map(String).indexOf(numero.slice(-2)) !== -1;
+    }
+    if (cat.prefijos && cat.prefijos.length) {
+      return cat.prefijos.map(String).indexOf(numero.slice(0, 3)) !== -1;
+    }
+    return (cat.numeros || []).map(String).indexOf(numero) !== -1;
+  }
 
   function comprobar(){
     var numero = valorNumero();
@@ -166,12 +187,7 @@
     var premios = [];
     Object.keys(sorteo.premios).forEach(function(id){
       var cat = sorteo.premios[id];
-      if (!cat) return;
-      if (id === 'reintegro') {
-        if (cat.terminacion != null && cat.terminacion !== '' && numero.slice(-1) === String(cat.terminacion)) {
-          premios.push({ et: ETIQUETAS.reintegro, imp: importe * (cat.por_decimo / 20) });
-        }
-      } else if ((cat.numeros || []).map(String).indexOf(numero) !== -1) {
+      if (cat && acierta(cat, numero)) {
         premios.push({ et: ETIQUETAS[id] || id, imp: (importe / 20) * cat.por_decimo });
       }
     });
