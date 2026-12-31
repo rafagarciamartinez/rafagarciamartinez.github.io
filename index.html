@@ -257,7 +257,7 @@
     <span class="cta-b">Comprueba tus otros números →</span>
   </a>
 
-  <p class="aviso">Cifras por décimo según la tabla oficial del Sorteo Extraordinario de Navidad de SELAE. Si el número premiado es el 29845 (lo llevamos dos veces, 40 €) los importes del grupo se duplican. La retención es orientativa: Hacienda aplica 40.000 € exentos y el 20 % sobre el resto de cada décimo; la liquidación final puede variar según cómo se cobren las participaciones.</p>
+  <p class="aviso">Cifras por décimo según la lista oficial del Sorteo Extraordinario de Navidad de SELAE. Además de los premios mayores y la pedrea hay aproximaciones (2.000 € junto al Gordo, 1.250 € junto al 2º y 960 € junto al 3º), terminación (100 € si las dos últimas cifras coinciden con las del 1º, 2º o 3º premio), centena (100 € si las tres primeras cifras coinciden con las del 1º, 2º, 3º o 4º premio) y reintegro (20 € si la última cifra coincide con la del Gordo, salvo el propio Gordo). Si el número premiado es el 29845 (lo llevamos dos veces, 40 €) los importes del grupo se duplican. La retención es orientativa: Hacienda aplica 40.000 € exentos y el 20 % sobre el resto de cada décimo; la liquidación final puede variar según cómo se cobren las participaciones.</p>
 
   <footer>
     Grupo de Navidad 2026 · resumen de décimos del PDF · premios de <a href="https://www.loteriasyapuestas.es" rel="noopener">Loterías y Apuestas del Estado</a>.
@@ -309,7 +309,11 @@
     {id:'cuartos', nombre:'4º premio'},
     {id:'quintos', nombre:'5º premio'},
     {id:'pedreas', nombre:'Pedrea'},
-    {id:'aproximaciones', nombre:'Aproximaciones'},
+    {id:'aproximaciones_gordo', nombre:'Aproximación al 1º'},
+    {id:'aproximaciones_segundo', nombre:'Aproximación al 2º'},
+    {id:'aproximaciones_tercero', nombre:'Aproximación al 3º'},
+    {id:'centenas', nombre:'Centena'},
+    {id:'terminaciones', nombre:'Terminación'},
     {id:'reintegro', nombre:'Reintegro'}
   ];
   var EXENCION = 40000;
@@ -360,13 +364,23 @@
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
     });
   }
+  function aciertaCategoria(cat, numero){
+    if (!cat) return false;
+    if ((cat.excluir || []).map(String).indexOf(numero) !== -1) return false;
+    if (cat.terminacion != null && cat.terminacion !== '') {
+      return numero.slice(-1) === String(cat.terminacion);
+    }
+    if (cat.terminaciones && cat.terminaciones.length) {
+      return cat.terminaciones.map(String).indexOf(numero.slice(-2)) !== -1;
+    }
+    if (cat.prefijos && cat.prefijos.length) {
+      return cat.prefijos.map(String).indexOf(numero.slice(0, 3)) !== -1;
+    }
+    return (cat.numeros || []).map(String).indexOf(numero) !== -1;
+  }
   function premioCategoria(cat, numero, euros){
     if (!cat) return 0;
-    if (cat.terminacion != null && cat.terminacion !== '') {
-      return numero.slice(-1) === String(cat.terminacion) ? euros * (cat.por_decimo / 20) : 0;
-    }
-    var ns = (cat.numeros || []).map(String);
-    return ns.indexOf(numero) !== -1 ? (euros / 20) * cat.por_decimo : 0;
+    return aciertaCategoria(cat, numero) ? (euros / 20) * cat.por_decimo : 0;
   }
   function retencion(bruto, decimos){
     return TIPO * Math.max(0, bruto - EXENCION * decimos);
@@ -454,16 +468,13 @@
       } else {
         grupos = nums.map(function(n){ return [n]; });  // una fila por número premiado
       }
+      var esRegla = !!(cat && (cat.terminacion != null && cat.terminacion !== '' ||
+        (cat.terminaciones && cat.terminaciones.length) || (cat.prefijos && cat.prefijos.length)));
       grupos.forEach(function(lista){
         var bruto = 0, decimos = 0;
         NUMEROS.forEach(function(x){
           if (!x.n || !cat) return;
-          var gana = false;
-          if (cat.terminacion != null && cat.terminacion !== '') {
-            gana = x.n.slice(-1) === String(cat.terminacion);
-          } else if (lista.length) {
-            gana = lista.map(String).indexOf(x.n) !== -1;
-          }
+          var gana = esRegla ? aciertaCategoria(cat, x.n) : lista.map(String).indexOf(x.n) !== -1;
           if (gana) { bruto += (x.e / 20) * cat.por_decimo; decimos += x.e / 20; }
         });
         var ret = retencion(bruto, decimos);
@@ -471,7 +482,11 @@
         if (bruto > 0) tr.className = 'acierto';
 
         var numCelda;
-        if (cat && cat.terminacion != null && cat.terminacion !== '') {
+        if (cat && cat.terminaciones && cat.terminaciones.length) {
+          numCelda = esc('acaba en ' + cat.terminaciones.join(' · '));
+        } else if (cat && cat.prefijos && cat.prefijos.length) {
+          numCelda = esc('empieza por ' + cat.prefijos.join(' · '));
+        } else if (cat && cat.terminacion != null && cat.terminacion !== '') {
           numCelda = esc('acaba en ' + cat.terminacion);
         } else if (lista.length > 3) {
           numCelda = '<span class="celda-lista">' + lista.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</span>';
@@ -495,7 +510,8 @@
         }
 
         var nombreCelda = '—';
-        if (c.id !== 'pedreas' && c.id !== 'reintegro' && lista.length) {
+        if (c.id !== 'pedreas' && c.id !== 'reintegro' && c.id !== 'centenas' &&
+            c.id !== 'terminaciones' && lista.length) {
           var nombres = lista.map(function(n){ return NOMBRES[n.slice(-2)]; }).filter(Boolean);
           nombreCelda = nombres.length <= 3 ? nombres.join(' · ') : nombres.slice(0, 3).join(' · ') + '…';
         }
